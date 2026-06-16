@@ -69,6 +69,15 @@ class SwerexDockerEnvironment:
     def get_template_vars(self, **kwargs) -> dict[str, Any]:
         return recursive_merge(self.config.model_dump(), kwargs)
 
+    def cleanup(self):
+        """Stop and remove the Docker deployment."""
+        if hasattr(self, "deployment"):
+            asyncio.run(self.deployment.stop())
+
+    def __del__(self):
+        """Cleanup deployment when object is destroyed."""
+        self.cleanup()
+
     def serialize(self) -> dict:
         return {
             "info": {
