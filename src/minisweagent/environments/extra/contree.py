@@ -22,7 +22,7 @@ class ContreeEnvironmentConfig(BaseModel):
     contree_config: ContreeConfig | dict[str, Any]
 
     image: str
-    image_tag: str = None
+    image_tag: str | None = None
     """If set, used to pull image by tag. If fails, then it imports by `image` and sets `image_tag` value to image tag"""
     cwd: str = "/"
     """Working directory in which to execute commands."""
